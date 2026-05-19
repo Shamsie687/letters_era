@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Send an Anonymous Letter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="/static/style.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        midnight: '#0f172a',
+                        indigoDark: '#1e1b4b',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+    
+    <div id="letter-container" class="glass rounded-2xl p-8 w-full max-w-2xl relative overflow-hidden transition-all duration-500">
+        <div class="text-center mb-8">
+            <h1 class="text-4xl md:text-5xl font-serif text-indigo-300 mb-2">Midnight Notes</h1>
+            <p class="text-slate-400">Send a message into the void. Completely anonymous.</p>
+        </div>
+
+        <form id="letter-form" class="space-y-6">
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input type="checkbox" id="is_anonymous" class="sr-only peer" checked onchange="toggleNameInput()">
+                        <div class="w-11 h-6 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+                        <span class="ml-3 text-sm font-medium text-slate-300">Send Anonymously</span>
+                    </label>
+                </div>
+
+                <div id="name-container" class="hidden transition-all duration-300">
+                    <input 
+                        type="text" 
+                        id="sender_name" 
+                        name="sender_name" 
+                        class="w-full bg-slate-900/50 border border-slate-700 rounded-xl p-4 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-500 transition-all"
+                        placeholder="Your Name"
+                        disabled
+                    >
+                </div>
+
+                <textarea 
+                    id="content" 
+                    name="content" 
+                    rows="8" 
+                    required
+                    class="w-full bg-slate-900/50 border border-slate-700 rounded-xl p-4 text-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent placeholder-slate-500 resize-none transition-all"
+                    placeholder="What's on your mind?..."
+                ></textarea>
+            </div>
+
+            <script>
+                function toggleNameInput() {
+                    const isAnon = document.getElementById('is_anonymous').checked;
+                    const nameContainer = document.getElementById('name-container');
+                    const nameInput = document.getElementById('sender_name');
+                    
+                    if (isAnon) {
+                        nameContainer.classList.add('hidden');
+                        nameInput.disabled = true;
+                        nameInput.value = 'Anonymous';
+                    } else {
+                        nameContainer.classList.remove('hidden');
+                        nameInput.disabled = false;
+                        nameInput.value = '';
+                        nameInput.focus();
+                    }
+                }
+            </script>
+
+            <div class="space-y-3">
+                <label class="text-sm text-slate-400 uppercase tracking-wider font-semibold">Select a Virtual Stamp</label>
+                <div class="flex gap-4 justify-center sm:justify-start">
+                    
+                    <label class="relative">
+                        <input type="radio" name="stamp" value="Ocean" class="stamp-radio" checked>
+                        <div class="stamp-label w-16 h-16 rounded-full bg-blue-900 flex items-center justify-center text-2xl shadow-lg border-2 border-slate-600">
+                            🌊
+                        </div>
+                    </label>
+
+                    <label class="relative">
+                        <input type="radio" name="stamp" value="Moon" class="stamp-radio">
+                        <div class="stamp-label w-16 h-16 rounded-full bg-slate-800 flex items-center justify-center text-2xl shadow-lg border-2 border-slate-600">
+                            🌙
+                        </div>
+                    </label>
+
+                    <label class="relative">
+                        <input type="radio" name="stamp" value="Rose" class="stamp-radio">
+                        <div class="stamp-label w-16 h-16 rounded-full bg-rose-900 flex items-center justify-center text-2xl shadow-lg border-2 border-slate-600">
+                            🌹
+                        </div>
+                    </label>
+
+                </div>
+            </div>
+
+            <button 
+                type="submit" 
+                class="w-full py-4 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl font-bold text-lg tracking-wide shadow-lg shadow-indigo-500/30 transition-all duration-300 transform hover:-translate-y-1"
+            >
+                Seal & Send
+            </button>
+        </form>
+
+        <!-- Success Message Hidden initially -->
+        <div id="success-message" class="absolute inset-0 flex flex-col items-center justify-center bg-slate-900/90 backdrop-blur-sm z-10 hidden opacity-0 transition-opacity duration-500">
+            <div class="text-6xl mb-4">🕊️</div>
+            <h2 class="text-3xl font-serif text-indigo-300">Letter Sent</h2>
+            <p class="text-slate-400 mt-2">Your message is safely in the void.</p>
+            <button onclick="window.location.reload()" class="mt-6 px-6 py-2 border border-indigo-500 text-indigo-300 rounded-lg hover:bg-indigo-500 hover:text-white transition-colors">Write Another</button>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

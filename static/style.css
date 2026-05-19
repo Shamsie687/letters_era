@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+body {
+    font-family: 'Press Start 2P', cursive;
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 100%);
+    color: #f8fafc;
+    min-height: 100vh;
+}
+
+.font-serif {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.5;
+}
+
+/* Glassmorphism utility */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: #0f172a; 
+}
+::-webkit-scrollbar-thumb {
+    background: #312e81; 
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: #4338ca; 
+}
+
+/* Stamp Radio Button Hide */
+.stamp-radio {
+    display: none;
+}
+.stamp-label {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+.stamp-radio:checked + .stamp-label {
+    border-color: #818cf8;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(129, 140, 248, 0.5);
+}
+
+/* Sealing Animation */
+@keyframes sealEnvelope {
+    0% { transform: translateY(0) scale(1); opacity: 1; }
+    50% { transform: translateY(-20px) scale(0.95); opacity: 0.5; }
+    100% { transform: translateY(-100vh) scale(0.5); opacity: 0; }
+}
+
+.sealing {
+    animation: sealEnvelope 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* Envelope Card Dashboard */
+.envelope-card {
+    position: relative;
+    perspective: 1000px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.envelope-card:hover {
+    transform: translateY(-5px);
+}
+
+.envelope-card .glass {
+    transition: all 0.5s ease;
+}
+
+.envelope-open {
+    max-height: 1000px !important;
+    opacity: 1 !important;
+    padding: 1.5rem !important;
+    margin-top: 1rem;
+}
+
+.envelope-closed {
+    max-height: 0;
+    opacity: 0;
+    padding: 0;
+    overflow: hidden;
+    transition: all 0.5s ease;
+}
